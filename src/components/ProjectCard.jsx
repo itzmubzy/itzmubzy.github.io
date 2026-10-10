@@ -7,8 +7,8 @@ function ArrowIcon() {
 }
 
 export default function ProjectCard({ project }) {
-  return (
-    <article className={`project-card project-card-${project.accent}`}>
+  const content = (
+    <>
       <div className="project-card-topline">
         <span>{project.number}</span>
         <span>{project.period}</span>
@@ -29,16 +29,36 @@ export default function ProjectCard({ project }) {
         ))}
       </div>
       {project.url ? (
-        <a className="project-card-footer project-card-footer-link" href={project.url} target="_blank" rel="noreferrer">
+        <div className="project-card-footer project-card-footer-link">
           <span>{project.cta || 'View repository'}</span>
           <ArrowIcon />
-        </a>
+        </div>
       ) : (
         <div className="project-card-footer" aria-hidden="true">
           <span>Case study in progress</span>
           <ArrowIcon />
         </div>
       )}
+    </>
+  );
+
+  if (project.url) {
+    return (
+      <a
+        className={`project-card project-card-link project-card-${project.accent}`}
+        href={project.url}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`${project.title}: ${project.cta || 'View project'}`}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <article className={`project-card project-card-${project.accent}`}>
+      {content}
     </article>
   );
 }

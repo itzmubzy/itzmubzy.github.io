@@ -34,7 +34,18 @@
     "enabled": true,
     "includeForks": false,
     "includeArchived": false,
-    "exclude": ["itzmubzy.github.io", "itzmubzy"]
+    "exclude": ["itzmubzy.github.io", "itzmubzy"],
+    "projectOverrides": {
+      "cashiconnect": {
+        "title": "ChasiConnect",
+        "url": "https://kmmubin.me/cashiconnect/",
+        "cta": "View live project"
+      },
+      "traffic-air-pollution-visualization": {
+        "url": "https://kmmubin.me/traffic-air-pollution-visualization/",
+        "cta": "View live visualization"
+      }
+    }
   },
   "navigation": [
     { "label": "About", "href": "#about" },

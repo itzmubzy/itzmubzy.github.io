@@ -926,6 +926,16 @@ button {
   transform: translateY(-5px);
 }
 
+.project-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card-link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
 .project-card-green {
   background: color-mix(in srgb, var(--accent) 32%, var(--surface));
 }
@@ -1004,8 +1014,8 @@ button {
   transition: color 180ms ease;
 }
 
-.project-card-footer-link:hover,
-.project-card-footer-link:focus-visible {
+.project-card-link:hover .project-card-footer-link,
+.project-card-link:focus-visible .project-card-footer-link {
   color: var(--ink);
 }
 

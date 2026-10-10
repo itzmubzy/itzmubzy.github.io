@@ -51,11 +51,22 @@ The sync settings live in `portfolio.config.json`:
   "enabled": true,
   "includeForks": false,
   "includeArchived": false,
-  "exclude": []
+  "exclude": [],
+  "projectOverrides": {
+    "cashiconnect": {
+      "title": "ChasiConnect",
+      "url": "https://kmmubin.me/cashiconnect/",
+      "cta": "View live project"
+    },
+    "traffic-air-pollution-visualization": {
+      "url": "https://kmmubin.me/traffic-air-pollution-visualization/",
+      "cta": "View live visualization"
+    }
+  }
 }
 ```
 
-The current `exclude` list hides the portfolio repository and profile-config repository from the work grid. Add other repository names there when they should not appear. The three curated projects in the `projects` array remain visible even if GitHub is unavailable, so the page has a reliable fallback. No GitHub token is stored in the frontend.
+The current `exclude` list hides the portfolio repository and profile-config repository from the work grid. Add other repository names there when they should not appear. Use `projectOverrides` to customize a repository card's title, destination, or call to action. A repository's GitHub `homepage` URL is also used automatically when present. The curated projects in the `projects` array remain visible even if GitHub is unavailable, so the page has a reliable fallback. No GitHub token is stored in the frontend.
 
 ## Theme behavior
 
