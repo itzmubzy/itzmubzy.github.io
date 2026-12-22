@@ -328,6 +328,15 @@
       ]
     },
     {
+      "title": "Conference Volunteer",
+      "organization": "ICCA 2026, AIUB",
+      "period": "Oct 2026",
+      "description": "Welcomed guests, assisted speakers and worked behind the scenes at the 4th International Conference on Computing Advancements.",
+      "url": "https://www.linkedin.com/posts/kmmubin_icca2026-aiub-volunteering-share-7517458333201653760-kVmy/",
+      "cta": "LinkedIn post",
+      "role": "Conference Volunteer"
+    },
+    {
       "period": "Mar 2026 - Sep 2026",
       "role": "Exchange Participant Manager - Outgoing Global Exchange",
       "organization": "AIESEC in Bangladesh BD · Dhaka North East",
@@ -356,6 +365,15 @@
       "organization": "AgeSense Initiative",
       "url": "https://agesense.org/",
       "description": "Designed promotional content, contributed to branding and social media strategy, and supported outreach campaigns."
+    },
+    {
+      "title": "Campus Ambassador",
+      "organization": "Youth Opportunities",
+      "period": "Jan 2025 - Oct 2025",
+      "description": "Represented AIUB and connected students with opportunities.",
+      "url": "https://www.linkedin.com/posts/kmmubin_im-happy-to-share-that-i-have-successfully-share-7431377850093711360-hp2p/",
+      "cta": "LinkedIn post",
+      "role": "Campus Ambassador"
     },
     {
       "period": "Jan 2025 - Present",
@@ -407,7 +425,57 @@
     "copyright": "KM Mubin",
     "note": "Built with curiosity, coffee, and clean notebooks."
   },
-  "achievements": [],
+  "achievements": [
+    {
+      "title": "Gold Standard, Duke of Edinburgh's International Award",
+      "period": "Dec 2026",
+      "description": "Completed over 18 months, including an adventurous journey at Foy's Lake, Chattogram, and a residential project in Gazipur where a group of 56 surveyed 100 families and taught safe water practices.",
+      "url": "https://www.linkedin.com/posts/kmmubin_on-9-december-2026-i-received-the-gold-standard-ugcPost-7540264997176852480-SL0S/",
+      "cta": "LinkedIn post"
+    },
+    {
+      "title": "Top 20 of 700+ teams, Data Privacy Avengers 2026",
+      "organization": "Robi · Team Turtlers",
+      "period": "Oct 2026",
+      "description": "Developed a data privacy solution with Team Turtlers and presented it at the Robi Corporate Office.",
+      "url": "https://www.linkedin.com/posts/kmmubin_dataprivacyavengers-teamturtlers-robi-ugcPost-7513278705226452992-7TXs/",
+      "cta": "LinkedIn post"
+    },
+    {
+      "title": "Code to Cloud: Practical DevOps with AWS",
+      "organization": "Cloudly Infotech Limited",
+      "period": "Jun 2026",
+      "description": "Completed a hands-on workshop on DevOps workflows, AWS services and cloud deployment.",
+      "url": "https://www.linkedin.com/posts/kmmubin_aws-devops-cloudcomputing-share-7473344053724590081-FZoB/",
+      "cta": "LinkedIn post"
+    },
+    {
+      "title": "IT Essentials",
+      "organization": "Cisco Networking Academy",
+      "period": "Oct 2024",
+      "description": "Completed the course covering computer hardware, OS installation, LAN setup, troubleshooting and basic cybersecurity.",
+      "url": "https://www.linkedin.com/posts/kmmubin_itessentials-cisconetworkingacademy-networking-share-7257680193278869505-EWzH/",
+      "cta": "LinkedIn post"
+    },
+    {
+      "title": "5 km, ESSAB Fire International Marathon 102",
+      "organization": "Run & Rise for Humanity",
+      "period": "Dec 2026",
+      "description": "Finished the 5 km run.",
+      "url": "https://www.linkedin.com/posts/kmmubin_5-km-done-i-ran-the-5-km-at-the-essab-ugcPost-7540967549086187520-G-hK/",
+      "cta": "LinkedIn post",
+      "inCv": false
+    },
+    {
+      "title": "5 km, Run for Future Bangladesh",
+      "organization": "Bangladesh Election Commission and UNDP Bangladesh",
+      "period": "Jan 2026",
+      "description": "Took part in the 5 km run held under the “Future Bangladesh You Want” campaign.",
+      "url": "https://www.linkedin.com/posts/kmmubin_im-proud-to-share-that-i-successfully-participated-share-7431378976306028544-cj-r/",
+      "cta": "LinkedIn post",
+      "inCv": false
+    }
+  ],
   "cvs": [
     {
       "file": "KM-Mubin-CV-Data-Science",
@@ -423,7 +491,8 @@
         "achievements"
       ],
       "brief": [
-        "experience"
+        "experience",
+        "projects"
       ]
     },
     {

@@ -43,7 +43,7 @@ LinkedIn has no public way to read your posts automatically, so use [this form](
 
 ### CVs
 
-The `cvs` list in `portfolio.config.json` defines each PDF: its summary, the order of `sections`, and which sections are `brief` (no bullet details). [`scripts/build-cv.mjs`](./scripts/build-cv.mjs) writes the LaTeX and compiles it. Emoji and non-Latin text such as Bangla show on the site but are left out of the PDFs.
+The `cvs` list in `portfolio.config.json` defines each PDF: its summary, the order of `sections`, and which sections are `brief` (no bullet details; experience shows only role, organisation and dates). [`scripts/build-cv.mjs`](./scripts/build-cv.mjs) writes the LaTeX and compiles it. Emoji and non-Latin text such as Bangla show on the site but are left out of the PDFs.
 
 `npm run build` needs `pdflatex` (MiKTeX or TeX Live). `npm run dev` does not, but CV links only work after a build. `npm test` checks the form reader and the LaTeX escaping.
 

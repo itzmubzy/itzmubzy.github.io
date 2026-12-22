@@ -57,7 +57,7 @@ function sections(site, brief) {
     research: ['Research', work('research', site.research)],
     projects: ['Projects', work('projects', site.projects)],
     experience: ['Experience and Leadership', inCv(site.experience).map((item) => entry({
-      ...item, title: item.role, right: item.period, sub: [item.organization, item.location].filter(Boolean).join(', '), details: details('experience', item),
+      ...item, title: item.role, right: item.period, sub: [item.organization, item.location].filter(Boolean).join(', '), details: details('experience', item), description: brief.includes('experience') ? '' : item.description,
     }))],
     achievements: ['Achievements', inCv(site.achievements).map((item) => entry({ ...item, right: item.period, sub: item.organization }))],
     skills: ['Skills', [site.skills.map((group) => `\\textbf{${tex(group.title)}:} ${tex(group.items.join(', '))}`).join('\\\\[2pt]\n')]],
@@ -88,7 +88,7 @@ export function renderCv(site, cv) {
 \\usepackage[T1]{fontenc}
 \\usepackage[utf8]{inputenc}
 \\usepackage{lmodern}
-\\usepackage[margin=1.7cm]{geometry}
+\\usepackage[margin=1.4cm]{geometry}
 \\usepackage{microtype}
 \\input{glyphtounicode}
 \\pdfgentounicode=1
@@ -103,8 +103,8 @@ export function renderCv(site, cv) {
 \\let\\@listI\\@listi
 \\@listi
 \\makeatother
-\\newcommand{\\cvsection}[1]{\\par\\ifdim\\dimexpr\\pagegoal-\\pagetotal\\relax<90pt\\newpage\\fi\\vspace{9pt}{\\large\\bfseries #1}\\par\\nopagebreak\\vspace{-7pt}\\rule{\\linewidth}{0.4pt}\\par\\nopagebreak\\vspace{2pt}}
-\\newcommand{\\entry}[3]{\\par\\pagebreak[2]\\vspace{4pt}\\begin{minipage}[t]{0.74\\linewidth}\\raggedright\\textbf{#1}\\end{minipage}\\hfill\\begin{minipage}[t]{0.25\\linewidth}\\raggedleft\\small #2\\end{minipage}\\par\\nopagebreak\\if\\relax\\detokenize{#3}\\relax\\else{\\small\\itshape #3}\\par\\nopagebreak\\fi}
+\\newcommand{\\cvsection}[1]{\\par\\ifdim\\dimexpr\\pagegoal-\\pagetotal\\relax<90pt\\newpage\\fi\\vspace{6pt}{\\large\\bfseries #1}\\par\\nopagebreak\\vspace{-7pt}\\rule{\\linewidth}{0.4pt}\\par\\nopagebreak\\vspace{2pt}}
+\\newcommand{\\entry}[3]{\\par\\pagebreak[2]\\vspace{2pt}\\begin{minipage}[t]{0.74\\linewidth}\\raggedright\\textbf{#1}\\end{minipage}\\hfill\\begin{minipage}[t]{0.25\\linewidth}\\raggedleft\\small #2\\end{minipage}\\par\\nopagebreak\\if\\relax\\detokenize{#3}\\relax\\else{\\small\\itshape #3}\\par\\nopagebreak\\fi}
 \\begin{document}
 \\begin{center}
 {\\LARGE\\bfseries ${tex(me.name)}}\\\\[4pt]
