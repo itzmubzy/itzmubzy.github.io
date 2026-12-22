@@ -2,8 +2,6 @@
 
 A responsive, single-page portfolio for KM Mubin, a Data Science student interested in exploratory data analysis, statistical reasoning, and practical machine learning.
 
-The site is inspired by the editorial structure of [Adib Sakhawat's portfolio](https://portfolio.sakhawatadib.com/): compact anchor navigation, numbered sections, large serif headlines, thin rules, restrained color, and a clear contact close. The content and visual system are original to this project.
-
 ## Stack
 
 - React 18
@@ -25,48 +23,29 @@ npm run build
 npm run preview
 ```
 
-## Edit the content
+## How it stays up to date
 
-All portfolio content lives in [`portfolio.config.json`](./portfolio.config.json). You can add, remove, or edit:
+The site and CVs are rebuilt on every push, every day at about 07:17 Dhaka time, and whenever you add a LinkedIn post. If a step fails, the last good version stays online.
 
-- site identity, contact details, social links, and navigation
-- about copy and stats
-- focus areas
-- projects and their tags/details
-- skills groups
-- experience entries, work modes, and responsibility bullets
-- contact and footer copy
+| Source | What it feeds |
+|---|---|
+| [`portfolio.config.json`](./portfolio.config.json) | All text: about, projects, skills, experience, education, FAQ, CV setup |
+| Public GitHub repositories | Project cards and CV projects |
+| LinkedIn form | Achievements, experience, research, projects, general updates |
 
-The React components render the config data. Content changes should not require component changes.
+### Show a GitHub project
 
-## Automatic GitHub projects
+Add the topic `portfolio` to any public repository on GitHub (repository page, gear icon next to **About**). To write your own title, description or tags, add the repository under `github.repos` in `portfolio.config.json`; anything listed there is shown without needing the topic.
 
-The Projects section also syncs public repositories from [`github.com/itzmubzy`](https://github.com/itzmubzy) in the browser through GitHub's public API. New public repositories will appear automatically after the site is redeployed or refreshed.
+### Add a LinkedIn post
 
-The sync settings live in `portfolio.config.json`:
+LinkedIn has no public way to read your posts automatically, so use [this form](https://github.com/itzmubzy/itzmubzy.github.io/issues/new?template=linkedin-post.yml). It works on a phone. Edit the issue to change the entry, or close it to remove it. Only issues opened by the repository owner are used. The issues are public.
 
-```json
-"github": {
-  "username": "itzmubzy",
-  "enabled": true,
-  "includeForks": false,
-  "includeArchived": false,
-  "exclude": [],
-  "projectOverrides": {
-    "cashiconnect": {
-      "title": "ChasiConnect",
-      "url": "https://kmmubin.me/cashiconnect/",
-      "cta": "View live project"
-    },
-    "traffic-air-pollution-visualization": {
-      "url": "https://kmmubin.me/traffic-air-pollution-visualization/",
-      "cta": "View live visualization"
-    }
-  }
-}
-```
+### CVs
 
-The current `exclude` list hides the portfolio repository and profile-config repository from the work grid. Add other repository names there when they should not appear. Use `projectOverrides` to customize a repository card's title, destination, or call to action. A repository's GitHub `homepage` URL is also used automatically when present. The curated projects in the `projects` array remain visible even if GitHub is unavailable, so the page has a reliable fallback. No GitHub token is stored in the frontend.
+The `cvs` list in `portfolio.config.json` defines each PDF: its summary, the order of `sections`, and which sections are `brief` (no bullet details). [`scripts/build-cv.mjs`](./scripts/build-cv.mjs) writes the LaTeX and compiles it. Emoji and non-Latin text such as Bangla show on the site but are left out of the PDFs.
+
+`npm run build` needs `pdflatex` (MiKTeX or TeX Live). `npm run dev` does not, but CV links only work after a build. `npm test` checks the form reader and the LaTeX escaping.
 
 ## Theme behavior
 
@@ -115,43 +94,26 @@ The apex DNS records are already resolving to GitHub Pages. The `www` record is 
 
 Keep the current JSON file as the local content contract. When a CMS or API is ready:
 
-1. Create a data adapter such as `src/data/portfolioApi.js` that returns the same shape as `portfolio.config.json`.
-2. Replace the static import in `src/App.jsx` with a loading/error state and an async data fetch.
-3. Keep presentational components (`SectionHeader`, `ProjectCard`, and the section markup) unchanged.
-4. Move contact form handling to a server endpoint or form provider; never put private API keys in this Vite client.
+1. Fetch the backend data in `scripts/build-data.mjs` and merge it into `site.json`.
+2. Keep the components unchanged; they only read that file.
+3. Move contact form handling to a server endpoint or form provider; never put private API keys in this Vite client.
 
 This keeps the rendering layer independent from the eventual source of truth.
 
 ## Project structure
 
 ```text
-.
-├── .github/workflows/deploy.yml  # GitHub Pages CI/CD
-├── public/CNAME                   # Active custom domain: kmmubin.me
-├── public/CNAME.example           # Reusable custom-domain placeholder
-├── public/KM MUBIN photo.jpeg    # Hero portrait asset
-├── src/
-│   ├── data/
-│   │   └── githubRepos.js         # Public GitHub repository adapter
-│   ├── components/
-│   │   ├── ProjectCard.jsx       # Config-driven project card
-│   │   ├── SectionHeader.jsx      # Shared section heading
-│   │   └── ThemeToggle.jsx        # Persistent theme control
-│   ├── App.jsx                    # Page composition and interactions
-│   ├── index.css                  # Design tokens, responsive layout, states
-│   └── main.jsx                   # React entry point
-├── index.html                     # Metadata and theme preloader
-├── portfolio.config.json          # Editable content contract
-├── tailwind.config.js
-├── vite.config.js
-├── package.json
-├── MEMORY.md                      # Agent handoff source of truth
-└── README.md
+.github/workflows/deploy.yml               # daily sync, CV build, deploy
+.github/ISSUE_TEMPLATE/linkedin-post.yml   # LinkedIn form
+portfolio.config.json                      # editable content
+scripts/build-data.mjs                     # config + GitHub + LinkedIn -> src/data/site.json
+scripts/build-cv.mjs                       # site.json -> LaTeX -> public/cv/*.pdf
+src/App.jsx, src/components/, src/index.css
 ```
 
 ## Accessibility and performance notes
 
 - Skip link, semantic sections, heading hierarchy, visible focus behavior, labelled controls, and reduced-motion support are included.
-- The page uses no heavy image assets or runtime animation libraries.
+- The page uses no heavy image assets or runtime animation libraries. Fonts load from Google Fonts.
 - The layout is mobile-first and collapses navigation, grids, and timelines for small screens.
 - External social links use `noopener` behavior through `rel="noreferrer"`.

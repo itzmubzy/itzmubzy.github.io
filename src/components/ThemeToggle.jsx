@@ -10,7 +10,7 @@ function SunIcon() {
 function MoonIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.6 15.8A8.5 8.5 0 0 1 8.2 3.4 8.6 8.6 0 1 0 20.6 15.8Z" />
+      <path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z" />
     </svg>
   );
 }

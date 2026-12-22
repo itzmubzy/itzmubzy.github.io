@@ -1,0 +1,55 @@
+name: Add a LinkedIn post
+description: Owner only. Adds a post to the portfolio and CVs. Edit the issue to change it, close it to remove it.
+title: "LinkedIn: "
+body:
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options:
+        - Achievement
+        - Experience
+        - Research
+        - Project
+        - General update
+    validations:
+      required: true
+  - type: input
+    id: headline
+    attributes:
+      label: Headline
+      description: For Experience, use your role.
+    validations:
+      required: true
+  - type: input
+    id: organisation
+    attributes:
+      label: Organisation
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      placeholder: Dec 2026
+  - type: textarea
+    id: text
+    attributes:
+      label: What to show
+      description: Paste from your post. One to three sentences work best; CVs use the first 320 characters.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: LinkedIn post link
+      placeholder: https://www.linkedin.com/posts/...
+  - type: dropdown
+    id: cv
+    attributes:
+      label: Include in CVs
+      description: General updates appear on the site only.
+      options:
+        - "Yes"
+        - "No"
+      default: 0
+    validations:
+      required: true

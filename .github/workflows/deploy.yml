@@ -4,18 +4,25 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 1 * * *" # daily, 07:17 in Dhaka
+  issues:
+    types: [opened, edited, closed, reopened, deleted]
 
 permissions:
   contents: read
+  issues: read
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
+  # Issues from strangers get their own group so they can never cancel a real deploy.
+  group: ${{ github.event_name == 'issues' && github.event.issue.user.login != github.repository_owner && github.run_id || 'pages' }}
   cancel-in-progress: true
 
 jobs:
   build:
+    if: github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,8 +37,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended lmodern
+
+      - name: Test
+        run: npm test
+
       - name: Build
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
         run: |
           if [ -z "$VITE_BASE_PATH" ]; then
@@ -59,3 +75,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # GitHub switches off daily schedules after 60 days without repository activity.
+  keep-schedule-alive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

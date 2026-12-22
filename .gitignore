@@ -5,3 +5,6 @@ dist/
 npm-debug.log*
 /KM_MUBIN_.pdf
 /KM MUBIN photo.jpeg
+/src/data/site.json
+/public/cv/
+/build/

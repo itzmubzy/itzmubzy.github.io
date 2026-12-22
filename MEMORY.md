@@ -1,24 +1,12 @@
 # Project Memory: KM Mubin Portfolio
 
-Last updated: 2026-09-30
+Last updated: 2026-12-22
 
 This file is the single source of truth for any agent continuing this project. Read it before changing code.
 
 ## Project overview and goals
 
 Build a GitHub-ready personal portfolio for KM Mubin, a Data Science student in Dhaka, Bangladesh. The website is a fast, responsive, single-page experience with anchor navigation, a persistent light/dark theme toggle, editable content, and a frontend structure that can later consume a CMS or API.
-
-The visual direction is inspired by the reference portfolio at `https://portfolio.sakhawatadib.com/`: editorial long-form layout, numbered sections, oversized serif headings, thin divider rules, monochrome surfaces, compact monospace labels, and a bright accent color. This project does not copy the reference site's content or code.
-
-Reference analysis:
-
-- Sticky top navigation with a compact wordmark and section anchors.
-- Strong hero with a short positioning statement and clear work/contact actions.
-- Long-form sections introduced by numbered labels such as `01 — About`.
-- Serif display typography paired with monospace metadata and body copy.
-- Thin rules, generous whitespace, restrained surfaces, and a single bright accent.
-- Content rhythm moves from identity -> about -> areas of work -> selected work -> toolkit/experience -> contact.
-- Contact closes the page with direct email, social links, and a back-to-top action.
 
 ## Tech stack and dependencies
 
@@ -32,42 +20,17 @@ Reference analysis:
 
 Install with `npm install`. Run with `npm run dev`; build with `npm run build`; preview with `npm run preview`.
 
-## File and folder structure
+## Architecture
 
-```text
-.
-├── .github/workflows/deploy.yml  # GitHub Pages build/deploy workflow
-├── public/CNAME                   # Active custom domain: kmmubin.me
-├── public/CNAME.example           # Reusable custom-domain placeholder
-├── public/KM MUBIN photo.jpeg    # Hero portrait asset
-├── src/
-│   ├── data/
-│   │   └── githubRepos.js         # Public GitHub repository adapter and mapper
-│   ├── components/
-│   │   ├── ProjectCard.jsx       # Reusable config-driven project card
-│   │   ├── SectionHeader.jsx      # Shared numbered section heading
-│   │   └── ThemeToggle.jsx        # Theme button and icons
-│   ├── App.jsx                    # Page composition, nav state, theme persistence
-│   ├── index.css                  # Tokens, layout, component styles, breakpoints
-│   └── main.jsx                   # React entry point
-├── index.html                     # Metadata and pre-paint theme selection
-├── portfolio.config.json          # Editable portfolio content contract
-├── package.json                   # Scripts and dependencies
-├── postcss.config.js              # Tailwind/PostCSS setup
-├── tailwind.config.js             # Tailwind content paths
-├── vite.config.js                 # React plugin and configurable base path
-├── README.md                      # Setup, editing, deployment, backend notes
-└── MEMORY.md                      # This handoff document
-```
+See README.md for the file map and content workflow. In short: `scripts/build-data.mjs` merges `portfolio.config.json`, public GitHub repositories and LinkedIn form issues into the generated `src/data/site.json`. The page and the LaTeX CVs (`scripts/build-cv.mjs`) both read that file, so they always match.
 
 ## Current status
 
 ### Done
 
-- Reference site structure and UX patterns analyzed.
 - React + Vite + Tailwind project scaffolded.
 - Content externalized into `portfolio.config.json`.
-- Responsive editorial layout built for hero, about, focus areas, projects, toolkit, experience, contact, and footer.
+- Responsive profile layout built for hero, about, research, work, experience, skills, principles, FAQ, contact and footer.
 - Light/dark theme toggle implemented with `localStorage` persistence and system-preference fallback.
 - Mobile navigation with keyboard-friendly button states implemented.
 - Accessible basics included: skip link, semantic sections, labelled controls, descriptive metadata, focusable links, reduced-motion support.
@@ -80,13 +43,12 @@ Install with `npm install`. Run with `npm run dev`; build with `npm run build`; 
 - `public/CNAME` added for the chosen custom domain `kmmubin.me`.
 - Namecheap apex DNS verified locally against all four GitHub Pages A records.
 - Professional profile content expanded with AIUB, climate/agriculture, Bengali NLP, data applications, and updated technical skills.
-- Projects section now fetches all eligible public repositories from the `itzmubzy` GitHub account and links each card to its repository.
-- Local JSON projects remain as the fallback when GitHub's public API is unavailable.
+- The build syncs curated or `portfolio`-tagged public repositories from the `itzmubzy` GitHub account.
+- If GitHub is unavailable the build fails and the last deployed site stays online.
 - AIESEC experience updated with the current Team Leader - EwA role and completed Exchange Participant Manager role from the supplied profile screenshot.
 - Experience entries now support optional `location` and `details` bullet lists.
 - WhatsApp contact updated to `+880 1300728183` and added as a direct WhatsApp link.
 - Removed the CGPA stat from the About section.
-- Excluded `itzmubzy.github.io` and `itzmubzy` from automatic GitHub project cards.
 - Expanded the skills config with applied ML, cloud deployment, MLOps, geospatial/remote sensing, business value, and stakeholder-management skills.
 
 ### Pending / recommended next
@@ -94,49 +56,9 @@ Install with `npm install`. Run with `npm run dev`; build with `npm run build`; 
 - Set GitHub Pages **Source** to **GitHub Actions** so the compiled `dist` artifact is served instead of the repository source tree.
 - Enter `kmmubin.me` under GitHub Pages **Custom domain** and enable **Enforce HTTPS** after certificate verification.
 - Add the optional Namecheap `www` CNAME pointing to `itzmubzy.github.io` if the `www` hostname is desired.
-- Replace placeholder project case-study states with live repository/demo URLs when available.
 - Add descriptions, topics, screenshots, and README documentation to GitHub repositories so the automatic cards are more informative.
-- If desired, add a downloadable CV link and project thumbnails under `public/`.
 - Confirm the published site URL after GitHub's Pages/CDN propagation completes.
 - Consider adding automated accessibility checks (for example, Lighthouse or axe) before launch.
-
-## How to add, edit, or remove content
-
-Edit `portfolio.config.json`; do not hard-code content into the JSX unless it is structural UI text.
-
-### Add or edit a project
-
-Add an object to the `projects` array with:
-
-- `number`: unique display id such as `PJ/04`
-- `title`, `category`, `period`, `description`
-- `details`: array of short contribution/outcome strings
-- `skills`: array of tag labels
-- `accent`: `green`, `blue`, or `orange`
-
-Remove the whole object to remove a project card. The `ProjectCard` component will render the updated array automatically.
-
-### Keep GitHub repositories synchronized
-
-The `github` object in `portfolio.config.json` controls the automatic repository section:
-
-- `username`: GitHub account to read.
-- `enabled`: set to `false` to disable the sync.
-- `includeForks`: include or exclude forked repositories.
-- `includeArchived`: include or exclude archived repositories.
-- `exclude`: repository names that should stay hidden.
-
-The adapter in `src/data/githubRepos.js` fetches all public pages from GitHub, maps repository metadata into the project-card shape, and leaves the curated `projects` array intact. To update a GitHub card, edit the repository's public name, description, language, topics, or README on GitHub.
-
-### Edit other sections
-
-- `site`: identity, role, contact details, location, socials.
-- `navigation`: label/href pairs; keep hrefs aligned with section `id` values.
-- `about`: section label, paragraphs, and stats.
-- `focusAreas`: the four focus cards.
-- `skills`: grouped toolkit entries.
-- `experience`: timeline rows.
-- `contact` and `footer`: closing copy.
 
 ## Theme implementation
 
@@ -158,13 +80,12 @@ For a personal GitHub Free account, GitHub Pages is available from public reposi
 
 ## How to switch or add a backend later
 
-The UI currently imports `portfolio.config.json` as a local content contract. Preserve its shape when adding a backend.
+The UI imports the generated `src/data/site.json`. Preserve its shape when adding a backend.
 
-1. Add `src/data/portfolioApi.js` with a `getPortfolio()` function that returns the same object shape.
-2. Replace the static import in `App.jsx` with async loading, plus loading and error states.
-3. Keep section rendering and reusable components unchanged.
-4. Add server-side contact handling through a secure endpoint or form provider.
-5. Keep secrets out of the client bundle; only public API URLs/config belong in Vite environment variables.
+1. Fetch the backend data in `scripts/build-data.mjs` and merge it there.
+2. Keep components unchanged.
+3. Add server-side contact handling through a secure endpoint or form provider.
+4. Keep secrets out of the client bundle; only public API URLs/config belong in Vite environment variables.
 
 ## Conventions
 
@@ -175,7 +96,7 @@ The UI currently imports `portfolio.config.json` as a local content contract. Pr
 - Use semantic HTML and keep keyboard focus visible.
 - Prefer inline SVG for small interface icons so the bundle stays lean.
 - Use concise, imperative commit messages with a scope, for example `feat: add project cards` or `docs: update deployment notes`.
-- Preserve the editorial visual system: generous spacing, thin rules, serif display type, monospace metadata, and one purposeful accent.
+- Preserve the visual system: Manrope headings, JetBrains Mono metadata, one blue accent, pill buttons, soft tinted project cards.
 
 ## Changelog
 
@@ -262,3 +183,10 @@ The UI currently imports `portfolio.config.json` as a local content contract. Pr
 - Removed the CGPA statistic from the About section.
 - Filtered the portfolio and GitHub profile-config repositories out of the automatic project section.
 - Added requested ML, NLP/LLM, computer vision, time-series, geospatial, cloud, MLOps, leadership, and stakeholder skills.
+
+### 2026-12-22 - Redesign, daily sync and LaTeX CVs
+
+- Replaced the editorial layout with a compact single-column profile layout.
+- Moved the GitHub sync from the browser to the build and limited it to curated or `portfolio`-tagged repositories.
+- Added the owner-only LinkedIn form, a daily rebuild and three LaTeX CVs.
+- LinkedIn is not scraped: there is no public API for it and scraping breaks LinkedIn's terms.

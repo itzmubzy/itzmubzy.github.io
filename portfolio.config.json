@@ -3,9 +3,7 @@
     "name": "KM Mubin",
     "shortName": "Mubin",
     "role": "Data Science Undergraduate",
-    "eyebrow": "Portfolio / 2026",
     "tagline": "Building practical models for climate, language, and public-impact questions.",
-    "summary": "I am a Data Science undergraduate at American International University-Bangladesh, exploring machine learning, analytics, climate research, and data-driven applications.",
     "location": "Dhaka, Bangladesh",
     "availability": "Open to research collaborations & internships",
     "email": "kmmubin1234@gmail.com",
@@ -26,41 +24,89 @@
         "handle": "+880 1300728183",
         "url": "https://wa.me/8801300728183"
       }
-    ]
+    ],
+    "url": "https://kmmubin.me"
   },
   "github": {
     "username": "itzmubzy",
+    "repository": "itzmubzy.github.io",
     "profileUrl": "https://github.com/itzmubzy",
-    "enabled": true,
-    "includeForks": false,
-    "includeArchived": false,
-    "exclude": ["itzmubzy.github.io", "itzmubzy"],
-    "projectOverrides": {
+    "repos": {
+      "bangladesh-risk-intelligence": {
+        "title": "Bangladesh Risk Intelligence",
+        "category": "Climate / Agriculture",
+        "description": "A Bangla-language demo that shows rice farmers rain, wind, heat, air quality and haor flood risk for the next three days, backed by an ongoing study of flash floods and Boro rice. The warning rule is still untested.",
+        "skills": [
+          "Python",
+          "JavaScript",
+          "Satellite data"
+        ]
+      },
+      "dengue-symptom-exposure-analysis": {
+        "title": "Dengue Symptoms and Exposure Analysis",
+        "category": "Health data / Machine Learning",
+        "description": "An end-to-end analysis of 1,018 survey responses from Bangladesh, from data audit to four tuned classifiers, with a website that runs the models in the browser. It uses self-reported data and is not a diagnostic tool.",
+        "skills": [
+          "Python",
+          "Scikit-learn",
+          "Statistics",
+          "Streamlit",
+          "D3.js"
+        ]
+      },
       "cashiconnect": {
         "title": "ChasiConnect",
-        "url": "https://kmmubin.me/cashiconnect/",
-        "cta": "View live project"
+        "category": "Web app / Agriculture",
+        "description": "A prototype that connects farmers, landowners and investors, covering land leasing, project funding, harvest tracking and profit sharing.",
+        "skills": [
+          "PHP",
+          "MySQL",
+          "JavaScript"
+        ]
       },
       "traffic-air-pollution-visualization": {
-        "url": "https://kmmubin.me/traffic-air-pollution-visualization/",
-        "cta": "View live visualization"
+        "title": "Do Busier Roads Mean Dirtier Air?",
+        "category": "Data visualization",
+        "description": "An interactive data story on ten years of U.S. traffic and air quality, with a linked map, timeline and scatter plot that ask why some busy states stay clean.",
+        "skills": [
+          "D3.js",
+          "JavaScript",
+          "Data storytelling"
+        ]
+      },
+      "ChildConnect": {
+        "title": "ChildConnect",
+        "category": "Desktop app / Social impact"
       }
     }
   },
   "navigation": [
-    { "label": "About", "href": "#about" },
-    { "label": "Education", "href": "#education" },
-    { "label": "Inquiry", "href": "#inquiry" },
-    { "label": "Work", "href": "#projects" },
-    { "label": "Skills", "href": "#skills" },
-    { "label": "Experience", "href": "#experience" },
-    { "label": "Vision", "href": "#vision" },
-    { "label": "FAQ", "href": "#faq" },
-    { "label": "Contact", "href": "#contact" }
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Research",
+      "href": "#research"
+    },
+    {
+      "label": "Work",
+      "href": "#projects"
+    },
+    {
+      "label": "Experience",
+      "href": "#experience"
+    },
+    {
+      "label": "Skills",
+      "href": "#skills"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
   ],
   "about": {
-    "sectionLabel": "01 / About",
-    "title": "Data, models, and questions that matter.",
     "paragraphs": [
       "السَّلَامُ عَلَيْكُمْ (May peace be upon you).",
       "I am K M Mubin, a curious learner and aspiring researcher from Dhaka, Bangladesh. You can call me Mubin. I am currently pursuing a B.Sc. in Data Science at the American International University-Bangladesh (AIUB). My main interests lie in Artificial Intelligence, Machine Learning, NLP, LLMs, Information Retrieval, and developing technology that can create meaningful real-world impact.",
@@ -68,24 +114,6 @@
       "I am particularly interested in NLP, LLM evaluation, information retrieval, multilingual and low-resource language technologies, ML interpretability, and AI for social good. I enjoy experimenting with newly released AI models, running models locally, exploring automation, and working on projects that combine data analysis, modeling, visualization, interpretation, and practical applications.",
       "Research is becoming an important part of my journey. I enjoy asking why a method works, why it fails, and how different approaches can be compared more carefully. While I am still developing as a researcher, I want to contribute work that is useful, reproducible, and capable of solving meaningful problems.",
       "Beyond technology, I enjoy learning about Psychology, History, Geopolitics, Theology, and other areas that help me understand people and the world from different perspectives. I believe learning never really stops, and I try to treat every experience, whether successful or difficult, as an opportunity to become a better version of myself."
-    ],
-    "highlights": [
-      {
-        "title": "Leadership & growth",
-        "description": "University clubs, the Duke of Edinburgh’s programme, and AIESEC have strengthened my leadership, teamwork, and communication skills."
-      },
-      {
-        "title": "Research & persistence",
-        "description": "Competitions and research have taught me to keep learning, improving, and staying committed despite setbacks."
-      },
-      {
-        "title": "Interests",
-        "description": "Machine learning, NLP, LLMs, information retrieval, interpretability, multilingual AI, and AI for social good."
-      },
-      {
-        "title": "Hands-on mindset",
-        "description": "I enjoy experimenting with new AI models, automation, data analysis, visualization, and building usable systems."
-      }
     ]
   },
   "education": [
@@ -126,33 +154,24 @@
   ],
   "focusAreas": [
     {
-      "number": "01",
       "title": "Seek Knowledge from Experts",
-      "description": "Islam encourages asking those with knowledge when we are unsure, as stated in the Quran: “So ask the people of the message if you do not know” (21:7). This keeps answers grounded in evidence rather than opinion.",
-      "tags": ["Evidence", "Quran 21:7"]
+      "description": "Islam encourages asking those with knowledge when we are unsure, as stated in the Quran: “So ask the people of the message if you do not know” (21:7). This keeps answers grounded in evidence rather than opinion."
     },
     {
-      "number": "02",
       "title": "Ask for Lived Experience",
-      "description": "Before diving into complex theology, I use open questions such as “Can you share a story that explains what this teaching means to you?” Stories build connection and clarify context through personal experience.",
-      "tags": ["Open questions", "Context"]
+      "description": "Before diving into complex theology, I use open questions such as “Can you share a story that explains what this teaching means to you?” Stories build connection and clarify context through personal experience."
     },
     {
-      "number": "03",
       "title": "Practice Critical Thinking and Mercy",
-      "description": "Instead of issuing judgments, I try to understand the specific circumstances and capacities involved. Questions can guide people with mercy, making the “why” and “how” clearer and more compassionate.",
-      "tags": ["Critical thinking", "Mercy"]
+      "description": "Instead of issuing judgments, I try to understand the specific circumstances and capacities involved. Questions can guide people with mercy, making the “why” and “how” clearer and more compassionate."
     },
     {
-      "number": "04",
       "title": "Establish Consent and Focus on Basics",
-      "description": "I start with permission and curiosity. When I do not know an answer, I explain the core worldview first, say “I don’t know,” and commit to finding the answer rather than guessing.",
-      "tags": ["Consent", "Curiosity", "Humility"]
+      "description": "I start with permission and curiosity. When I do not know an answer, I explain the core worldview first, say “I don’t know,” and commit to finding the answer rather than guessing."
     }
   ],
   "projects": [
     {
-      "number": "PJ/01",
       "title": "Climate impact on AUS rice yield",
       "category": "Research / Machine Learning",
       "period": "Dec 2025 - Present",
@@ -162,11 +181,15 @@
         "Combined econometric modeling with a Random Forest workflow.",
         "Used satellite data to improve model performance and interpret feature importance."
       ],
-      "skills": ["Python", "Pandas", "NumPy", "Scikit-learn", "Statistical modeling"],
-      "accent": "green"
+      "skills": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Scikit-learn",
+        "Statistical modeling"
+      ]
     },
     {
-      "number": "PJ/02",
       "title": "Air pollution awareness study",
       "category": "Research / Statistical Analysis",
       "period": "Feb 2026 - Present",
@@ -176,11 +199,15 @@
         "Applied statistical modeling to test relationships between behavioral factors.",
         "Designed visuals that make the research findings easier to discuss."
       ],
-      "skills": ["Python", "Pandas", "Statsmodels", "EDA", "Data visualization"],
-      "accent": "blue"
+      "skills": [
+        "Python",
+        "Pandas",
+        "Statsmodels",
+        "EDA",
+        "Data visualization"
+      ]
     },
     {
-      "number": "PJ/03",
       "title": "Spotlight Attires insights",
       "category": "Business Analytics / EDA",
       "period": "Mar 2026 - Present",
@@ -190,11 +217,15 @@
         "Explored performance patterns, trends, and opportunities in company data.",
         "Built a clear analysis narrative with recommendations for stakeholders."
       ],
-      "skills": ["Python", "Pandas", "EDA", "Business analytics", "Visualization"],
-      "accent": "orange"
+      "skills": [
+        "Python",
+        "Pandas",
+        "EDA",
+        "Business analytics",
+        "Visualization"
+      ]
     },
     {
-      "number": "PJ/04",
       "title": "AgeSense Initiative website launch",
       "category": "IT / Community Impact",
       "period": "Mar 2026 - Present",
@@ -204,36 +235,82 @@
         "Helped communicate AgeSense Initiative’s mission, programs, and commitment to elderly care.",
         "Contributed technical support to make the organization more accessible to supporters, volunteers, and partners."
       ],
-      "skills": ["Web development", "IT support", "Nonprofit technology", "Accessibility"],
+      "skills": [
+        "Web development",
+        "IT support",
+        "Nonprofit technology",
+        "Accessibility"
+      ],
       "url": "https://agesense.org/",
-      "cta": "Visit AgeSense Initiative",
-      "accent": "green"
+      "cta": "Visit AgeSense Initiative"
     }
   ],
   "skills": [
     {
       "title": "Programming",
-      "items": ["Python", "SQL", "C++", "JavaScript", "TypeScript", "R"]
+      "items": [
+        "Python",
+        "SQL",
+        "C++",
+        "JavaScript",
+        "TypeScript",
+        "R"
+      ]
     },
     {
       "title": "Data & ML",
-      "items": ["Pandas", "NumPy", "Scikit-learn", "PyTorch", "TensorFlow", "MLflow"]
+      "items": [
+        "Pandas",
+        "NumPy",
+        "Scikit-learn",
+        "PyTorch",
+        "TensorFlow",
+        "MLflow"
+      ]
     },
     {
       "title": "Applied ML",
-      "items": ["NLP & LLMs", "Computer vision", "Time-series forecasting", "Geospatial & remote sensing", "Sentinel", "Experiment design"]
+      "items": [
+        "NLP & LLMs",
+        "Computer vision",
+        "Time-series forecasting",
+        "Geospatial & remote sensing",
+        "Sentinel",
+        "Experiment design"
+      ]
     },
     {
       "title": "Visualization & data",
-      "items": ["Matplotlib", "Seaborn", "D3.js", "Power BI", "Google Earth Engine", "ERA5-Land"]
+      "items": [
+        "Matplotlib",
+        "Seaborn",
+        "D3.js",
+        "Power BI",
+        "Google Earth Engine",
+        "ERA5-Land"
+      ]
     },
     {
       "title": "Cloud & delivery",
-      "items": ["REST APIs", "MLOps", "Data pipelines", "AWS SageMaker", "GCP / Azure", "Production deployment"]
+      "items": [
+        "REST APIs",
+        "MLOps",
+        "Data pipelines",
+        "AWS SageMaker",
+        "GCP / Azure",
+        "Production deployment"
+      ]
     },
     {
       "title": "Leadership & strategy",
-      "items": ["Business value", "Stakeholder management", "Team leadership", "Project management", "English & Bangla", "Collaboration"]
+      "items": [
+        "Business value",
+        "Stakeholder management",
+        "Team leadership",
+        "Project management",
+        "English & Bangla",
+        "Collaboration"
+      ]
     }
   ],
   "experience": [
@@ -294,14 +371,10 @@
     }
   ],
   "vision": {
-    "sectionLabel": "11 / Vision",
     "title": "What I’m building toward.",
     "description": "I am a curious lifelong learner who seeks knowledge with humility, questions with critical thinking and compassion, and uses data, AI, research, and leadership to turn learning into meaningful impact."
   },
   "faq": {
-    "sectionLabel": "12 / FAQ",
-    "title": "Questions, answered.",
-    "description": "The short version of who I am, what I work on, and how to reach me.",
     "items": [
       {
         "question": "Who is K M Mubin?",
@@ -326,7 +399,6 @@
     ]
   },
   "contact": {
-    "sectionLabel": "13 / Contact",
     "title": "Have a question, idea, or dataset?",
     "description": "I am open to data science internships, collaborative research, and conversations about turning real-world data into useful insight.",
     "closing": "Let's make the next analysis count."
@@ -334,5 +406,60 @@
   "footer": {
     "copyright": "KM Mubin",
     "note": "Built with curiosity, coffee, and clean notebooks."
-  }
+  },
+  "achievements": [],
+  "cvs": [
+    {
+      "file": "KM-Mubin-CV-Data-Science",
+      "label": "Data Science CV",
+      "note": "Skills and projects first",
+      "summary": "Data Science undergraduate at American International University-Bangladesh (AIUB) who builds analyses, models and interactive data tools in Python and JavaScript, with projects in climate, health and business data. Open to data science internships.",
+      "sections": [
+        "skills",
+        "projects",
+        "research",
+        "education",
+        "experience",
+        "achievements"
+      ],
+      "brief": [
+        "experience"
+      ]
+    },
+    {
+      "file": "KM-Mubin-CV-Research",
+      "label": "Research CV",
+      "note": "Research and interests first",
+      "summary": "Data Science undergraduate at American International University-Bangladesh (AIUB) and aspiring researcher interested in NLP, LLM evaluation, information retrieval and low-resource languages, with ongoing studies on climate and rice yield and on air pollution awareness. Open to research collaborations.",
+      "sections": [
+        "education",
+        "interests",
+        "research",
+        "projects",
+        "achievements",
+        "skills",
+        "experience"
+      ],
+      "brief": [
+        "experience",
+        "projects"
+      ]
+    },
+    {
+      "file": "KM-Mubin-CV-Leadership",
+      "label": "Leadership CV",
+      "note": "Experience and community first",
+      "summary": "Data Science undergraduate at American International University-Bangladesh (AIUB) who leads a student engagement team at AIESEC and supports the AgeSense Initiative, a youth-led nonprofit for elderly people in Bangladesh, in IT, marketing and design.",
+      "sections": [
+        "experience",
+        "education",
+        "achievements",
+        "projects",
+        "skills"
+      ],
+      "brief": [
+        "projects"
+      ]
+    }
+  ]
 }

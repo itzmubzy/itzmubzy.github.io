@@ -4,7 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "sync": "node scripts/build-data.mjs",
+    "cv": "node scripts/build-cv.mjs",
+    "test": "node --test scripts/build.test.mjs",
+    "predev": "npm run sync",
     "dev": "vite",
+    "prebuild": "npm run sync && npm run cv",
     "build": "vite build",
     "preview": "vite preview"
   },
