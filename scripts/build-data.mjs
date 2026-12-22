@@ -1,5 +1,5 @@
 // Merges portfolio.config.json + GitHub repos + LinkedIn posts (GitHub issues) into src/data/site.json.
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const root = new URL('../', import.meta.url);
@@ -97,6 +97,8 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
     fetchAll(`repos/${username}/${repository}/issues?state=open&creator=${username}`),
   ]);
   const site = mergeSite(config, repos, issues);
+  // src/data holds only generated files, so it is missing from a fresh clone.
+  await mkdir(new URL('src/data/', root), { recursive: true });
   await writeFile(new URL('src/data/site.json', root), JSON.stringify(site, null, 2));
   console.log(`Synced: ${site.projects.length} projects, ${site.research.length} research, ${issues.length} open issue(s) read`);
 }
